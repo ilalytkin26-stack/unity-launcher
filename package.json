@@ -1,0 +1,66 @@
+{
+  "name": "unity-launcher",
+  "productName": "Unity Launcher",
+  "version": "1.0.8",
+  "description": "Лаунчер для Unity-игр: каталог, загрузка, установка и запуск",
+  "main": "src/main/main.js",
+  "author": "Unity Launcher",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "server": "node tools/serve-catalog.js",
+    "publish": "node tools/publish-catalog.js",
+    "bootstrapper": "node tools/build-bootstrapper.js",
+    "release": "node tools/make-release.js",
+    "deploy:github": "node tools/deploy-github.js",
+    "test": "node --test test/",
+    "test:bootstrap": "node tools/test-bootstrap.js",
+    "smoke": "electron . --smoke-test",
+    "dist": "electron-builder --win portable",
+    "dist:dir": "electron-builder --win dir",
+    "dist:installer": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "yauzl": "^3.2.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.unitylauncher.app",
+    "productName": "Unity Launcher",
+    "electronLanguages": [
+      "en-US",
+      "ru"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "resources/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "UnityLauncher-${version}-portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "UnityLauncher-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "UnityLauncher-${version}-setup.${ext}"
+    }
+  }
+}

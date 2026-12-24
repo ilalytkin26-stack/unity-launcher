@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1048"/>
+      <stop offset="0.55" stop-color="#100c28"/>
+      <stop offset="1" stop-color="#081018"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b18cff"/>
+      <stop offset="0.5" stop-color="#6f7dff"/>
+      <stop offset="1" stop-color="#4fe6e0"/>
+    </linearGradient>
+    <linearGradient id="u" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#c9b8ff"/>
+      <stop offset="1" stop-color="#6fe9ff"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b6cff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#8b6cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fe6e0" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#4fe6e0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#04030c" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="118" fill="url(#bg)"/>
+  <circle cx="150" cy="120" r="170" fill="url(#glow1)" opacity="0.55"/>
+  <circle cx="390" cy="410" r="170" fill="url(#glow2)" opacity="0.55"/>
+  <rect x="27" y="27" width="458" height="458" rx="108" fill="none" stroke="url(#ring)" stroke-width="7" opacity="0.75"/>
+
+  <!-- гексагон -->
+  <polygon points="256,78 404,164 404,336 256,422 108,336 108,164" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linejoin="round" opacity="0.5"/>
+
+  <!-- U -->
+  <g filter="url(#shadow)">
+    <path d="M170 158 V280 C170 342 208 374 256 374 C304 374 342 342 342 280 V158" fill="none" stroke="url(#u)" stroke-width="46" stroke-linecap="round"/>
+    <polygon points="232,196 232,302 316,249" fill="#c8ff5a"/>
+  </g>
+  <circle cx="170" cy="158" r="9" fill="#ffffff" opacity="0.85"/>
+  <circle cx="342" cy="158" r="9" fill="#ffffff" opacity="0.6"/>
+</svg>

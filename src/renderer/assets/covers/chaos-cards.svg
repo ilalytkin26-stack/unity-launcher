@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a0e2f"/>
+      <stop offset="0.5" stop-color="#7c1d3f"/>
+      <stop offset="1" stop-color="#f07a2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd36e" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd36e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ec"/>
+      <stop offset="1" stop-color="#ffd9c0"/>
+    </linearGradient>
+    <linearGradient id="cardBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a103f"/>
+      <stop offset="1" stop-color="#bd2f56"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#140611" stop-opacity="0"/>
+      <stop offset="1" stop-color="#140611" stop-opacity="0.86"/>
+    </linearGradient>
+    <pattern id="burst" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="13" height="26" fill="#ffffff" opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#burst)"/>
+  <circle cx="590" cy="215" r="270" fill="url(#glow)"/>
+
+  <!-- веер карт -->
+  <g transform="translate(590,230)">
+    <g transform="rotate(-28) translate(-190,-120)">
+      <rect width="140" height="200" rx="14" fill="url(#cardBack)" stroke="#ffb36e" stroke-width="3"/>
+      <rect x="12" y="12" width="116" height="176" rx="8" fill="none" stroke="#ffb36e" stroke-width="1.5" opacity="0.6"/>
+      <text x="70" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="70" fill="#ffb36e">♠</text>
+    </g>
+    <g transform="rotate(24) translate(-30,-125)">
+      <rect width="140" height="200" rx="14" fill="url(#cardBack)" stroke="#ffd36e" stroke-width="3"/>
+      <rect x="12" y="12" width="116" height="176" rx="8" fill="none" stroke="#ffd36e" stroke-width="1.5" opacity="0.6"/>
+      <text x="70" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="70" fill="#ffd36e">♥</text>
+    </g>
+    <g transform="rotate(2) translate(-122,-132)">
+      <rect width="150" height="214" rx="16" fill="url(#card)" stroke="#ffffff" stroke-width="2"/>
+      <text x="22" y="44" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#c0264d">A</text>
+      <text x="24" y="72" font-family="Georgia, serif" font-size="30" fill="#c0264d">♥</text>
+      <text x="78" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="86" fill="#c0264d">♥</text>
+      <text x="130" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#c0264d" transform="rotate(180 130 186)">A</text>
+      <circle cx="110" cy="38" r="18" fill="#ffd36e" opacity="0.85"/>
+      <text x="111" y="46" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#7c1d3f">20</text>
+    </g>
+    <!-- искры -->
+    <circle cx="96" cy="-150" r="5" fill="#ffe08a"/>
+    <circle cx="40" cy="-186" r="3" fill="#ffe08a"/>
+    <circle cx="152" cy="-90" r="4" fill="#ffe08a"/>
+    <path d="M108 -176 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#fff3c4"/>
+    <path d="M-8 -160 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#fff3c4" opacity="0.8"/>
+  </g>
+
+  <!-- мини-карты слева -->
+  <g transform="translate(60,48) rotate(-12)">
+    <rect width="64" height="90" rx="8" fill="#1d0a24" stroke="#ff8a3d" stroke-width="2"/>
+    <text x="32" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#ff8a3d">♣</text>
+  </g>
+  <g transform="translate(36,328) rotate(14)">
+    <rect width="50" height="72" rx="7" fill="url(#card)" opacity="0.92"/>
+    <text x="25" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#bd2f56">♦</text>
+  </g>
+
+  <!-- заголовок -->
+  <text x="52" y="150" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="2" fill="#fff7ec">CHAOS</text>
+  <text x="54" y="222" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="8" fill="#ffd36e">CARDS</text>
+  <text x="58" y="262" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4.6" fill="#ffe6d1">КАРТОЧНОЕ ВЫЖИВАНИЕ · 2–4 ИГРОКА</text>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">
+    <rect x="58" y="286" width="98" height="30" rx="15" fill="#ffffff" opacity="0.14" stroke="#ffd9c0" stroke-width="1.3"/>
+    <text x="107" y="305" text-anchor="middle" fill="#fff3e6">20 HP</text>
+    <rect x="166" y="286" width="136" height="30" rx="15" fill="#ffffff" opacity="0.14" stroke="#ffd9c0" stroke-width="1.3"/>
+    <text x="234" y="305" text-anchor="middle" fill="#fff3e6">ОНЛАЙН + БОТЫ</text>
+  </g>
+
+  <rect width="800" height="450" fill="url(#bottomFade)"/>
+</svg>

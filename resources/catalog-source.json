@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "featured": "winx-nightmare",
+  "updatedAt": "2026-12-23T12:00:00.000Z",
+  "games": [
+    {
+      "id": "winx-nightmare",
+      "title": "Winx Nightmare: Animatronic Siege",
+      "tagline": "Неоновый хоррор-шутер, где шесть фей держат оборону MagiMall",
+      "description": "Шесть фей Винкс — Блум, Стелла, Флора, Муза, Текна и Лейла — обороняют тёмный торговый центр MagiMall от волн аниматроников. Между волнами можно заглянуть в магазин, собрать арсенал из 16 видов оружия, выбрать текстуры и позвать до пяти друзей в кооператив по сети.",
+      "version": "1.0.0",
+      "genre": "Хоррор-шутер",
+      "players": "1–6 игроков · кооп",
+      "tags": [
+        "Хоррор",
+        "Шутер",
+        "Кооператив"
+      ],
+      "engine": "Unity 6000.2.12f1 · URP",
+      "accent": "#ff4fd8",
+      "accent2": "#5b6cff",
+      "executable": "WinxNightmare.exe",
+      "sourceDir": "WinxNightmare/Builds/Windows"
+    },
+    {
+      "id": "arena-duo",
+      "title": "ArenaDuo",
+      "tagline": "Неоновая онлайн-дуэль 1 на 1 от третьего лица",
+      "description": "Два игрока на разных ПК стреляют друг в друга на неоновой арене: побеждает тот, кто первым наберёт 10 попаданий или окажется точнее через три минуты. 18 персонажей, реванш, пауза и процедурные звуки.",
+      "version": "1.0.0",
+      "genre": "Шутер",
+      "players": "2 игрока · онлайн",
+      "tags": [
+        "PvP",
+        "Шутер",
+        "Онлайн"
+      ],
+      "engine": "Unity 6000.2.12f1",
+      "accent": "#ff4d8d",
+      "accent2": "#6a5cff",
+      "executable": "ArenaDuo.exe",
+      "sourceDir": "ArenaDuo/Builds/Windows"
+    },
+    {
+      "id": "chaos-cards",
+      "title": "ChaosCards",
+      "tagline": "Хаотичная карточная игра на выживание для 2–4 игроков",
+      "description": "У каждого игрока 20 HP, а побеждает последний выживший. Создайте комнату, позовите друзей по сети или замените недостающих игроков ботами — и приготовьтесь к непредсказуемым раздачам.",
+      "version": "1.0.0",
+      "genre": "Карточная",
+      "players": "2–4 игрока · онлайн",
+      "tags": [
+        "Карты",
+        "Выживание",
+        "Кооператив"
+      ],
+      "engine": "Unity 6000.2.12f1",
+      "accent": "#ff8a3d",
+      "accent2": "#d63b6b",
+      "executable": "ChaosCards.exe",
+      "sourceDir": "ChaosCards/Builds/Windows",
+      "mods": [
+        {
+          "id": "neon-table",
+          "title": "Neon Table",
+          "description": "Демо-мод: неоновая палитра для стола и карт (theme.json). Устанавливается в Mods/neon-table; для отображения в игре сборка должна читать файл темы.",
+          "version": "1.0.0",
+          "author": "Unity Launcher",
+          "target": "Mods/neon-table",
+          "sourceDir": "mods-src/chaos-cards-neon-table"
+        }
+      ]
+    },
+    {
+      "id": "cultism",
+      "title": "Cultism",
+      "tagline": "Командный хоррор-стелс-эскейп в древнем храме",
+      "description": "Команда адептов до четырёх игроков выполняет три общих ритуала, добывает командные ключи и следит за общей шкалой подозрения. Прячьтесь от жрицы и культистов, посещайте собрания и уходите через южные врата — с ботами или живыми игроками по сети.",
+      "version": "1.0.0",
+      "genre": "Хоррор",
+      "players": "1–4 игрока · онлайн",
+      "tags": [
+        "Стелс",
+        "Хоррор",
+        "Эскейп"
+      ],
+      "engine": "Unity 6000.2.12f1 · URP",
+      "accent": "#b06cff",
+      "accent2": "#21c7a8",
+      "executable": "Cultism.exe",
+      "sourceDir": "Cultism/Build"
+    },
+    {
+      "id": "mafia-nights",
+      "title": "MafiaNights",
+      "tagline": "Сетевая «Мафия» на 10 игроков с 50 ролями и AI-ботами",
+      "description": "Полноценная социальная multiplayer-игра «Мафия»: 50 ролей, пошаговые фазы, взвешенное голосование, детерминированный тай-брейк, AI-боты и сервер-авторитарная сеть на Netcode for GameObjects.",
+      "version": "1.0.0",
+      "genre": "Социальная",
+      "players": "до 10 игроков · онлайн",
+      "tags": [
+        "Мафия",
+        "Дедукция",
+        "Боты"
+      ],
+      "engine": "Unity 6000.2.12f1",
+      "accent": "#e0b04a",
+      "accent2": "#7a3b4f",
+      "executable": "MafiaNights.exe",
+      "sourceDir": "MafiaNights/Builds/Windows"
+    },
+    {
+      "id": "minecraft-like",
+      "title": "MinecraftLike",
+      "tagline": "Воксельный сэндбокс с бесконечным процедурным миром",
+      "description": "Небольшой прототип «майнкрафта» на Unity: процедурный бесконечный мир из блоков, разрушение и установка блоков, полёт, день и ночь, сохранение изменений. Все текстуры генерируются кодом.",
+      "version": "1.1.0",
+      "genre": "Песочница",
+      "players": "1 игрок",
+      "tags": [
+        "Воксели",
+        "Строительство",
+        "Песочница"
+      ],
+      "engine": "Unity 6000.2.12f1",
+      "accent": "#58c46b",
+      "accent2": "#2d8cff",
+      "executable": "MinecraftLike.exe",
+      "sourceDir": "MinecraftUnity/Builds/Windows",
+      "mods": [
+        {
+          "id": "starter-builds",
+          "title": "Starter Builds",
+          "description": "Демо-мод: коллекция шаблонов построек (builds.json) — домик, башня и мост. Устанавливается в Mods/starter-builds; для использования нужна поддержка шаблонов в сборке игры.",
+          "version": "1.0.0",
+          "author": "Unity Launcher",
+          "target": "Mods/starter-builds",
+          "sourceDir": "mods-src/minecraft-like-starter-builds"
+        }
+      ]
+    },
+    {
+      "id": "steel-duel",
+      "title": "Steel Duel: Knight's Honor",
+      "tagline": "Физический файтинг о рыцарских поединках в духе Half Sword",
+      "description": "Руки, оружие, щиты и тела управляются физикой: удар наносит реальный замах моделью оружия, а не анимация урона. Хрупкие щиты, захваты, добивания и онлайн-бой один на один в URP-картинке.",
+      "version": "1.1.0",
+      "genre": "Файтинг",
+      "players": "1–2 игрока · онлайн",
+      "tags": [
+        "Физика",
+        "Рыцари",
+        "PvP"
+      ],
+      "engine": "Unity 6000.2.12f1 · URP",
+      "accent": "#c8d2e0",
+      "accent2": "#b63a2f",
+      "executable": "SteelDuel.exe",
+      "sourceDir": "SteelDuel/Builds/Windows"
+    },
+    {
+      "id": "yandere-tag",
+      "title": "YandereTag",
+      "tagline": "Survival-horror-прятки для 2–4 игроков против ИИ-Яндере",
+      "description": "Команда из двух–четырёх игроков выживает на двухэтажной арене против неумолимой ИИ-Яндере. Прячьтесь, собирайте ресурсы, отбивайтесь и не дайте себя догнать: Яндере чувствует себя уверенно на открытых пространствах и не прощает ошибок.",
+      "version": "1.1.0",
+      "genre": "Хоррор",
+      "players": "2–4 игрока · онлайн",
+      "tags": [
+        "Survival Horror",
+        "Прятки",
+        "Кооператив"
+      ],
+      "engine": "Unity 6000.2.12f1",
+      "accent": "#ff4d6d",
+      "accent2": "#3a2b6e",
+      "executable": "YandereTag.exe",
+      "sourceDir": "YandereTag/Builds/Windows"
+    }
+  ]
+}

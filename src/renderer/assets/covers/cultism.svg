@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090b1c"/>
+      <stop offset="0.55" stop-color="#1d123f"/>
+      <stop offset="1" stop-color="#071a22"/>
+    </linearGradient>
+    <radialGradient id="teal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#28f0cf" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#28f0cf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a45cff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#a45cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sigil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ffbe6"/>
+      <stop offset="1" stop-color="#a45cff"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a20" stop-opacity="0"/>
+      <stop offset="1" stop-color="#051014" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="bricks" width="46" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 H46 M0 12 H46 M0 24 H46 M0 0 V12 M23 12 V24 M46 0 V12" stroke="#ffffff" stroke-width="1" opacity="0.06" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#bricks)"/>
+  <circle cx="600" cy="210" r="250" fill="url(#teal)"/>
+  <circle cx="160" cy="110" r="210" fill="url(#violet)"/>
+
+  <!-- храм -->
+  <g opacity="0.92">
+    <polygon points="430,450 525,92 685,92 780,450" fill="#0a0f22" opacity="0.55"/>
+    <polygon points="452,450 537,112 673,112 758,450" fill="none" stroke="#7a5cff" stroke-width="2" opacity="0.55"/>
+    <path d="M510 450 V210 Q605 138 700 210 V450 Z" fill="#070b1a" stroke="#28f0cf" stroke-width="3"/>
+    <path d="M538 450 V226 Q605 172 672 226 V450 Z" fill="#0d2a33"/>
+    <ellipse cx="605" cy="247" rx="44" ry="20" fill="#28f0cf" opacity="0.25"/>
+    <path d="M584 247 Q605 233 626 247 Q605 261 584 247 Z" fill="#9affef"/>
+    <circle cx="605" cy="247" r="8" fill="#0a1526"/>
+    <circle cx="605" cy="247" r="3.2" fill="#ffffff"/>
+  </g>
+
+  <!-- сигил -->
+  <g transform="translate(605,300)" opacity="0.95">
+    <circle r="96" fill="none" stroke="#28f0cf" stroke-width="1.6" stroke-dasharray="4 9"/>
+    <circle r="76" fill="none" stroke="#a45cff" stroke-width="1.3" opacity="0.7"/>
+    <path d="M0 -66 L60 42 H-60 Z" fill="none" stroke="url(#sigil)" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M0 66 L-60 -42 H60 Z" fill="none" stroke="#28f0cf" stroke-width="1.5" opacity="0.55" stroke-linejoin="round"/>
+    <circle r="10" fill="#9affef"/>
+  </g>
+
+  <!-- свечи -->
+  <g fill="#0a0d1c">
+    <rect x="120" y="330" width="16" height="86" rx="4"/>
+    <rect x="160" y="352" width="14" height="66" rx="4"/>
+    <rect x="250" y="340" width="16" height="78" rx="4"/>
+    <rect x="292" y="368" width="13" height="52" rx="4"/>
+  </g>
+  <g fill="#28f0cf">
+    <ellipse cx="128" cy="318" rx="7" ry="13"/>
+    <ellipse cx="167" cy="341" rx="6" ry="11" opacity="0.85"/>
+    <ellipse cx="258" cy="328" rx="7" ry="13"/>
+    <ellipse cx="298" cy="358" rx="5" ry="9" opacity="0.8"/>
+  </g>
+  <g fill="#28f0cf" opacity="0.18">
+    <circle cx="128" cy="312" r="34"/>
+    <circle cx="258" cy="322" r="34"/>
+  </g>
+
+  <!-- туман -->
+  <ellipse cx="400" cy="438" rx="470" ry="72" fill="#28f0cf" opacity="0.08"/>
+  <rect x="0" y="330" width="800" height="120" fill="url(#floor)"/>
+
+  <!-- заголовок -->
+  <text x="52" y="148" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="86" font-weight="800" letter-spacing="9" fill="#ecfffb">CULTISM</text>
+  <text x="57" y="188" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="5.2" fill="#7df5e2">ХОРРОР-СТЕЛС-ЭСКЕЙП В ДРЕВНЕМ ХРАМЕ</text>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">
+    <rect x="56" y="214" width="142" height="30" rx="15" fill="#28f0cf" opacity="0.16" stroke="#28f0cf" stroke-width="1.3"/>
+    <text x="127" y="233" text-anchor="middle" fill="#9affef">1–4 ИГРОКА</text>
+    <rect x="208" y="214" width="136" height="30" rx="15" fill="#a45cff" opacity="0.2" stroke="#a45cff" stroke-width="1.3"/>
+    <text x="276" y="233" text-anchor="middle" fill="#dbc4ff">РИТУАЛЫ И КЛЮЧИ</text>
+  </g>
+</svg>
