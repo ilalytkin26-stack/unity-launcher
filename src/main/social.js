@@ -105,10 +105,11 @@ function normalizeNick(raw) {
 }
 
 class SocialService {
-  constructor({ store, getCatalogUrl, getSocialApiUrl }) {
+  constructor({ store, getCatalogUrl, getSocialApiUrl, getServerUrl }) {
     this.store = store;
     this.getCatalogUrl = getCatalogUrl;
     this.getSocialApiUrl = getSocialApiUrl || null;
+    this.getServerUrl = getServerUrl || null;
     this._local();
   }
 
@@ -163,11 +164,21 @@ class SocialService {
 
   _apiBase() {
     let base = null;
+    // 1) Свой сервер друзей (хост) или адрес друга, введённый вручную.
     try {
-      if (this.getSocialApiUrl) base = this.getSocialApiUrl();
+      if (this.getServerUrl) base = this.getServerUrl();
     } catch {
       base = null;
     }
+    // 2) Адрес соц-API из каталога (например, отдельный Worker).
+    if (!base) {
+      try {
+        if (this.getSocialApiUrl) base = this.getSocialApiUrl();
+      } catch {
+        base = null;
+      }
+    }
+    // 3) По умолчанию — /api/social/ на домене каталога.
     if (!base) base = socialBaseFromCatalog(this.getCatalogUrl());
     if (base && !base.endsWith('/')) base += '/';
     return base;

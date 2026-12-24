@@ -249,6 +249,9 @@ function handleEvent(ev) {
     handleProgress(ev.job);
   } else if (ev.type === 'mod-progress') {
     handleModProgress(ev.job);
+  } else if (ev.type === 'social-host') {
+    applySocialHostInfo(ev);
+    if (app.page === 'friends') updateFriendsDom();
   } else if (ev.type === 'toast') {
     showToast(ev.level || 'info', ev.message);
   }
@@ -260,7 +263,10 @@ function navigate(page) {
   renderAll({ force: true, keepScroll: false });
   pageEl.scrollTop = 0;
   pageEl.focus({ preventScroll: true });
-  if (page === 'friends') refreshSocial();
+  if (page === 'friends') {
+    refreshSocial();
+    refreshSocialHostStatus();
+  }
 }
 
 function openModal(modal) {
@@ -400,6 +406,23 @@ function applySocialSnapshot(res) {
   if (app.page === 'friends') updateFriendsDom();
 }
 
+function applySocialHostInfo(info) {
+  if (!info || typeof info !== 'object') return;
+  if (Object.prototype.hasOwnProperty.call(info, 'host')) app.socialHost = info.host || null;
+  if (Object.prototype.hasOwnProperty.call(info, 'joinUrl')) app.joinServerUrl = info.joinUrl || null;
+  if (Object.prototype.hasOwnProperty.call(info, 'serverUrl')) app.serverUrl = info.serverUrl || null;
+}
+
+async function refreshSocialHostStatus() {
+  try {
+    const info = await api.socialServerStatus();
+    applySocialHostInfo(info);
+    if (app.page === 'friends') updateFriendsDom();
+  } catch {
+    /* ignore */
+  }
+}
+
 function renderChatArea(scroll = false) {
   const box = document.getElementById('chat-messages');
   if (!box) return;
@@ -440,8 +463,19 @@ function updateFriendsDom() {
     const nickInput = document.getElementById('nick-input');
     const nickVal = nickInput ? nickInput.value : '';
     const nickFocused = activeEl === nickInput;
+    const joinInput = document.getElementById('join-server-input');
+    const joinVal = joinInput ? joinInput.value : '';
+    const joinFocused = activeEl === joinInput;
     side.innerHTML = friendsSideHtml();
     app.friendsLeftSig = leftSig;
+    const newJoin = document.getElementById('join-server-input');
+    if (newJoin) {
+      newJoin.value = joinVal;
+      if (joinFocused) {
+        newJoin.focus();
+        try { newJoin.setSelectionRange(joinVal.length, joinVal.length); } catch { /* ignore */ }
+      }
+    }
     const newCode = document.getElementById('friend-code-input');
     if (newCode) {
       newCode.value = codeVal;
@@ -577,6 +611,26 @@ async function copyText(text) {
   } catch {
     return false;
   }
+}
+
+async function connectFriendServerFromForm() {
+  const input = document.getElementById('join-server-input');
+  if (!input) return;
+  const address = input.value.trim();
+  if (!address) {
+    showToast('info', 'Введите адрес сервера друга, например xxxx.pinggy-free.link:12345.');
+    input.focus();
+    return;
+  }
+  await guard('social-connect', async () => {
+    const info = await api.socialConnectServer(address);
+    if (info && info.social) app.social = info.social;
+    applySocialHostInfo(info);
+    app.friendsLeftSig = '';
+    if (app.page === 'friends') updateFriendsDom();
+    showToast('success', 'Подключено к серверу друга — теперь можно обмениваться кодами и общаться.');
+    refreshSocial();
+  });
 }
 
 async function addFriendFromForm() {
@@ -857,6 +911,43 @@ async function handleAction(action, el) {
     case 'social-remove-confirm':
       await confirmSocialRemove(id);
       break;
+    case 'host-start':
+    case 'host-retry':
+      await guard('social-host', async () => {
+        const info = action === 'host-retry' ? await api.socialHostRetry() : await api.socialHostStart();
+        applySocialHostInfo(info);
+        app.friendsLeftSig = '';
+        if (app.page === 'friends') updateFriendsDom();
+        if (action === 'host-start') showToast('info', 'Сервер друзей запускается. Получаю адрес для друзей…');
+        refreshSocial();
+      });
+      break;
+    case 'host-stop':
+      await guard('social-host', async () => {
+        const info = await api.socialHostStop();
+        applySocialHostInfo(info);
+        app.friendsLeftSig = '';
+        if (app.page === 'friends') updateFriendsDom();
+        showToast('info', 'Сервер друзей остановлен.');
+        refreshSocial();
+      });
+      break;
+    case 'copy-server-address': {
+      const address = app.socialHost && app.socialHost.tunnel ? app.socialHost.tunnel.address : '';
+      const ok = await copyText(address);
+      showToast(ok ? 'success' : 'error', ok ? `Адрес сервера скопирован: ${address}` : 'Не удалось скопировать адрес.');
+      break;
+    }
+    case 'social-disconnect':
+      await guard('social-disconnect', async () => {
+        const info = await api.socialDisconnectServer();
+        applySocialHostInfo(info);
+        app.friendsLeftSig = '';
+        if (app.page === 'friends') updateFriendsDom();
+        showToast('info', 'Отключено от сервера друга.');
+        refreshSocial();
+      });
+      break;
     case 'launch':
       await guard(`launch:${id}`, async () => {
         await api.launchGame(id);
@@ -948,6 +1039,9 @@ function bindEvents() {
     } else if (e.target.id === 'nick-form') {
       e.preventDefault();
       saveNickFromForm();
+    } else if (e.target.id === 'join-server-form') {
+      e.preventDefault();
+      connectFriendServerFromForm();
     }
   });
 
@@ -1025,6 +1119,7 @@ async function init() {
     app.state = initial.state;
     app.appInfo = initial.appInfo;
     applyCatalogState(initial.catalog);
+    if (initial.socialHost) applySocialHostInfo(initial.socialHost);
     app.query = '';
     app.genre = 'all';
     app.sort = 'default';

@@ -18,6 +18,7 @@ const {
 const { DownloadManager } = require('./downloads');
 const { ModManager } = require('./mods');
 const { SocialService } = require('./social');
+const { EmbeddedSocialHost } = require('./social-host');
 const { findBuildRoot } = require('./archive');
 const { isHttpUrl, normalizeError, sanitizeFolderName } = require('./util');
 
@@ -51,6 +52,7 @@ let catalogService = null;
 let downloads = null;
 let mods = null;
 let social = null;
+let socialHost = null;
 const running = new Map();
 let quitting = false;
 let lastCatalogRefreshAt = 0;
@@ -386,6 +388,48 @@ function openGameFolder(gameId) {
   return true;
 }
 
+function socialHostInfo() {
+  const host = socialHost
+    ? socialHost.getStatus()
+    : { running: false, port: 0, localUrl: null, directAddresses: [], tunnel: { status: 'off', host: '', port: 0, address: '', error: '' } };
+  return {
+    host,
+    joinUrl: (store && store.data.socialServerUrl) || null,
+    serverUrl: socialHost && socialHost.isRunning() ? socialHost.getLocalApiUrl() : (store && store.data.socialServerUrl) || null,
+  };
+}
+
+function broadcastSocialHost() {
+  if (!store) return;
+  sendEvent({ type: 'social-host', ...socialHostInfo() });
+}
+
+function normalizeFriendServerAddress(input) {
+  let raw = String(input || '').trim();
+  if (!raw) throw new Error('Введите адрес сервера друга, например xxxx.pinggy-free.link:12345 или 26.106.69.17:47800.');
+  if (raw.includes(' ') || raw.length > 300) throw new Error('Некорректный адрес сервера.');
+  if (/^tcp:\/\//i.test(raw)) raw = `http://${raw.slice(6)}`;
+  if (!/^https?:\/\//i.test(raw)) raw = `http://${raw}`;
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    throw new Error('Некорректный адрес сервера. Пример: xxxx.pinggy-free.link:12345');
+  }
+  if (!u.hostname) throw new Error('Некорректный адрес сервера.');
+  // Принимаем и полный адрес API, и просто host:port.
+  if (/\/api\/social\/?$/i.test(u.pathname)) {
+    u.pathname = '/api/social/';
+    u.search = '';
+    u.hash = '';
+    const href = u.href;
+    return href.endsWith('/') ? href : `${href}/`;
+  }
+  const proto = u.protocol === 'https:' ? 'https:' : 'http:';
+  const port = u.port || (proto === 'https:' ? '443' : '80');
+  return `${proto}//${u.hostname}:${port}/api/social/`;
+}
+
 function registerIpc() {
   const handle = (channel, fn) => {
     ipcMain.handle(channel, async (_event, ...args) => {
@@ -401,6 +445,7 @@ function registerIpc() {
   handle('app:initial', async () => ({
     state: await buildSnapshot(),
     catalog: catalogService.getState(),
+    socialHost: socialHostInfo(),
     appInfo: {
       version: app.getVersion(),
       isPackaged: app.isPackaged,
@@ -456,6 +501,54 @@ function registerIpc() {
   handle('social:removeFriend', async (friendId) => social.removeFriend(String(friendId ?? '')));
   handle('social:messages', async (friendId) => social.getMessages(String(friendId ?? '')));
   handle('social:send', async (friendId, text) => social.sendMessage(String(friendId ?? ''), String(text ?? '')));
+
+  handle('social:hostStatus', async () => socialHostInfo());
+
+  handle('social:hostStart', async () => {
+    if (!socialHost.isRunning()) await socialHost.start();
+    broadcastSocialHost();
+    return socialHostInfo();
+  });
+
+  handle('social:hostRetry', async () => {
+    if (!socialHost.isRunning()) await socialHost.start();
+    else socialHost.retryTunnel();
+    broadcastSocialHost();
+    return socialHostInfo();
+  });
+
+  handle('social:hostStop', async () => {
+    socialHost.stop();
+    broadcastSocialHost();
+    return socialHostInfo();
+  });
+
+  handle('social:connectServer', async (address) => {
+    if (socialHost.isRunning()) throw new Error('Сначала остановите свой сервер друзей, затем подключайтесь к другу.');
+    const base = normalizeFriendServerAddress(address);
+    const previous = store.data.socialServerUrl || null;
+    store.data.socialServerUrl = base;
+    saveStore();
+    const snapshot = await social.sync();
+    if (!snapshot || !snapshot.online) {
+      if (previous) store.data.socialServerUrl = previous;
+      else delete store.data.socialServerUrl;
+      saveStore();
+      broadcastSocialHost();
+      const shown = base.replace(/^https?:\/\//, '').replace(/\/api\/social\/?$/, '');
+      throw new Error(`Не удалось подключиться к серверу друга ${shown}: ${(snapshot && snapshot.error) || 'сервер не отвечает'}`);
+    }
+    broadcastSocialHost();
+    return { ...socialHostInfo(), social: snapshot };
+  });
+
+  handle('social:disconnectServer', async () => {
+    if (socialHost.isRunning()) socialHost.stop();
+    delete store.data.socialServerUrl;
+    saveStore();
+    broadcastSocialHost();
+    return socialHostInfo();
+  });
 
   handle('game:launch', async (gameId) => launchGame(String(gameId)));
 
@@ -724,12 +817,20 @@ app.whenReady().then(async () => {
 
   const fallbackPath = path.join(app.getAppPath(), 'resources', 'fallback-catalog.json');
   catalogService = new CatalogService({ catalogUrl: settings.catalogUrl, fallbackPath });
+  socialHost = new EmbeddedSocialHost({
+    store,
+    onUpdate: () => broadcastSocialHost(),
+  });
   social = new SocialService({
     store,
     getCatalogUrl: () => store.data.settings.catalogUrl,
     getSocialApiUrl: () => {
       const catalog = catalogService.getState().catalog;
       return catalog && catalog.socialApiUrl ? catalog.socialApiUrl : null;
+    },
+    getServerUrl: () => {
+      if (socialHost && socialHost.isRunning()) return socialHost.getLocalApiUrl();
+      return store.data.socialServerUrl || null;
     },
   });
   reconcileInstalled();
@@ -791,6 +892,11 @@ app.on('before-quit', () => {
   if (quitting) return;
   quitting = true;
   if (refreshTimer) clearInterval(refreshTimer);
+  try {
+    if (socialHost) socialHost.shutdownSync();
+  } catch (err) {
+    console.error('[quit] Ошибка остановки сервера друзей:', err);
+  }
   try {
     if (downloads) downloads.shutdownSync();
   } catch (err) {

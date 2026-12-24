@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "featured": "winx-nightmare",
-  "updatedAt": "2026-12-24T18:20:46.917Z",
+  "updatedAt": "2026-12-24T18:56:15.479Z",
   "games": [
     {
       "id": "winx-nightmare",
@@ -159,7 +159,7 @@
       "title": "MinecraftLike",
       "tagline": "Воксельный сэндбокс с бесконечным процедурным миром",
       "description": "Небольшой прототип «майнкрафта» на Unity: процедурный бесконечный мир из блоков, разрушение и установка блоков, полёт, день и ночь, сохранение изменений. Все текстуры генерируются кодом.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "genre": "Песочница",
       "players": "1 игрок",
       "tags": [
@@ -190,10 +190,10 @@
       ],
       "cover": "covers/minecraft-like.svg",
       "download": {
-        "url": "games/minecraft-like-1.1.0.zip",
-        "sha256": "cf13791680d4679c9c78ef968afd87c6182004347b625e4fe6b49bc417bd01d6",
-        "size": 32186521,
-        "installSize": 86649133,
+        "url": "games/minecraft-like-1.2.0.zip",
+        "sha256": "29f73764895845e751f37521abaff46618e06eae4492275e773679e9a11260be",
+        "size": 32195230,
+        "installSize": 86675581,
         "format": "zip"
       }
     },

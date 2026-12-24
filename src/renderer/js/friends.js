@@ -42,10 +42,43 @@ export function socialPillHtml() {
   return `${icon('alert')}Сервер друзей недоступен`;
 }
 
+function serverBoxHtml() {
+  const h = app.socialHost || { running: false, tunnel: { status: 'off' }, directAddresses: [] };
+  const t = h.tunnel || { status: 'off' };
+  let body = '';
+  if (!h.running) {
+    body += `<div class="server-box__row"><button class="btn btn--primary btn--sm" type="button" data-action="host-start">${icon('play')}Создать сервер друзей</button><span class="server-box__hint">Друг подключится по адресу — как в ArenaDuo</span></div>`;
+  } else {
+    if (t.status === 'ready' && t.address) {
+      body += `<div class="server-address-row"><div class="server-address"><span>Адрес для друзей</span><code class="selectable">${esc(t.address)}</code></div><button class="btn btn--soft btn--sm" type="button" data-action="copy-server-address">${icon('copy')}Копировать</button></div>`;
+    } else if (t.status === 'failed') {
+      body += `<div class="server-box__warn">${icon('alert')}<span>Туннель не поднялся: ${esc(t.error || 'ошибка')}. Можно использовать прямой адрес (Radmin VPN / Tailscale / проброс порта) или повторить попытку.</span></div>`;
+    } else {
+      body += `<div class="server-box__starting"><span class="spinner"></span><span>Получаю публичный адрес туннеля (5–30 с)…</span></div>`;
+    }
+    if ((h.directAddresses || []).length) {
+      body += `<div class="server-direct"><span class="server-direct__label">Прямые адреса (Radmin VPN / Tailscale / одна сеть):</span>${h.directAddresses
+        .map((d) => `<code class="selectable" title="${esc(d.name)}">${esc(d.address)}</code>`)
+        .join(' ')}</div>`;
+    }
+    body += `<div class="server-box__row"><button class="btn btn--ghost btn--sm" type="button" data-action="host-retry"${t.status === 'starting' ? ' disabled' : ''}>${icon('refresh')}${t.status === 'failed' ? 'Повторить туннель' : 'Перезапустить туннель'}</button><button class="btn btn--ghost btn--sm" type="button" data-action="host-stop">${icon('x')}Остановить сервер</button></div>`;
+    body += `<div class="server-box__join-note">Пока вы хост — вы подключены к своему серверу. Друг вставляет адрес выше в поле «Подключиться к серверу друга».</div>`;
+  }
+  if (!h.running) {
+    if (app.joinServerUrl) {
+      const shown = String(app.joinServerUrl).replace(/^https?:\/\//, '').replace(/\/api\/social\/?$/, '');
+      body += `<div class="server-box__connected"><span>${icon('check')}Подключено к серверу: <code class="selectable">${esc(shown)}</code></span><button class="btn btn--ghost btn--sm" type="button" data-action="social-disconnect">${icon('x')}Отключиться</button></div>`;
+    } else {
+      body += `<form id="join-server-form" class="join-server"><label class="field__label" for="join-server-input">Подключиться к серверу друга</label><div class="add-friend__row"><input id="join-server-input" class="input input--mono" placeholder="xxxx.pinggy-free.link:12345" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Адрес сервера друга"><button class="btn btn--primary btn--square" type="submit" title="Подключиться" aria-label="Подключиться">${icon('arrow-right')}</button></div></form>`;
+    }
+  }
+  return `<div class="server-box"><div class="server-box__title">${icon('users')} Сервер друзей</div>${body}</div>`;
+}
+
 export function friendsSideHtml() {
   const s = app.social;
   if (!s) {
-    return `<div class="friends-loading"><span class="spinner"></span><span>Подключаюсь к серверу друзей…</span></div>`;
+    return `${serverBoxHtml()}<div class="friends-loading"><span class="spinner"></span><span>Подключаюсь к серверу друзей…</span></div>`;
   }
   const me = s.me || { nick: 'Игрок', code: '' };
   const online = !!s.online;
@@ -126,7 +159,7 @@ export function friendsSideHtml() {
     }
   </div>`;
 
-  return `${offlineNotice}${profile}${addForm}${incomingHtml}${outgoingHtml}${friendsHtml}`;
+  return `${serverBoxHtml()}${offlineNotice}${profile}${addForm}${incomingHtml}${outgoingHtml}${friendsHtml}`;
 }
 
 export function friendsLeftSig() {
@@ -142,6 +175,14 @@ export function friendsLeftSig() {
     unread: s.unread || {},
     activeChatId: app.activeChatId,
     editingNick: !!app.editingNick,
+    host: app.socialHost
+      ? {
+          running: !!app.socialHost.running,
+          tunnel: app.socialHost.tunnel ? [app.socialHost.tunnel.status, app.socialHost.tunnel.address, app.socialHost.tunnel.error || ''] : null,
+          direct: (app.socialHost.directAddresses || []).map((d) => d.address),
+        }
+      : null,
+    joinUrl: app.joinServerUrl || '',
   };
   return JSON.stringify(snap);
 }
