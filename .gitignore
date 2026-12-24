@@ -9,8 +9,10 @@ tools/bin/
 .friend-test/
 .packaged-profile/
 catalog-server/games/
-catalog-server/launcher/*.zip
+catalog-server/launcher/
 catalog-server/release.json
+start-launcher.bat
+start-catalog-server.bat
 catalog-server/social-data*.json
 catalog-server/social-data*.json.tmp
 catalog-server/covers/

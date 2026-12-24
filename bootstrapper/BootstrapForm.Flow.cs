@@ -201,13 +201,13 @@ namespace UnityLauncherBootstrap
                 catch (OperationCanceledException)
                 {
                     if (token.IsCancellationRequested) throw;
-                    if (baseUri.IsLoopback) throw new Exception("Локальный сервер обновлений не ответил вовремя. Запустите start-catalog-server.bat и нажмите «Повторить».");
+                    if (baseUri.IsLoopback) throw new Exception("Это локальная сборка для ПК разработчика: сервер 127.0.0.1:8765 не отвечает. Запустите start-catalog-server.bat или скачайте публичный загрузчик со страницы GitHub Pages.");
                     throw new Exception("Сервер обновлений не ответил вовремя. Проверьте интернет и нажмите «Повторить».");
                 }
                 catch (Exception ex)
                 {
                     if (token.IsCancellationRequested) throw new OperationCanceledException(token);
-                    if (baseUri.IsLoopback) throw new Exception("Локальный сервер обновлений не запущен. Запустите start-catalog-server.bat (npm run server) или укажите публичный адрес сервера. (" + ex.Message + ")");
+                    if (baseUri.IsLoopback) throw new Exception("Это локальная сборка для ПК разработчика: сервер 127.0.0.1:8765 не запущен. Запустите start-catalog-server.bat или скачайте публичный загрузчик со страницы GitHub Pages. (" + ex.Message + ")");
                     throw new Exception("Сервер обновлений недоступен. Проверьте интернет и нажмите «Повторить». (" + ex.Message + ")");
                 }
 
