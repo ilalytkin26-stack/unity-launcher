@@ -345,6 +345,13 @@ async function main() {
   const launcherAsset = await ensureAsset(`launcher:${version}`, launcherFile, targetTag, `лаунчер ${version}`);
 
   const publicCatalog = JSON.parse(JSON.stringify(localCatalog));
+  const socialApiUrl = args['social-url'] || process.env.SOCIAL_API_URL || state.socialApiUrl || '';
+  if (socialApiUrl && /^https?:\/\//i.test(socialApiUrl)) {
+    publicCatalog.socialApiUrl = socialApiUrl.endsWith('/') ? socialApiUrl : `${socialApiUrl}/`;
+    state.socialApiUrl = publicCatalog.socialApiUrl;
+  } else {
+    delete publicCatalog.socialApiUrl;
+  }
   for (const game of publicCatalog.games) {
     if (game.download && game.download.url) {
       const relPath = game.download.url.replace(/^\/+/, '');

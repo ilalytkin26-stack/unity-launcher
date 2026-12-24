@@ -105,9 +105,10 @@ function normalizeNick(raw) {
 }
 
 class SocialService {
-  constructor({ store, getCatalogUrl }) {
+  constructor({ store, getCatalogUrl, getSocialApiUrl }) {
     this.store = store;
     this.getCatalogUrl = getCatalogUrl;
+    this.getSocialApiUrl = getSocialApiUrl || null;
     this._local();
   }
 
@@ -160,8 +161,20 @@ class SocialService {
     };
   }
 
+  _apiBase() {
+    let base = null;
+    try {
+      if (this.getSocialApiUrl) base = this.getSocialApiUrl();
+    } catch {
+      base = null;
+    }
+    if (!base) base = socialBaseFromCatalog(this.getCatalogUrl());
+    if (base && !base.endsWith('/')) base += '/';
+    return base;
+  }
+
   async _call(action, extra = {}, { offlineFallback = false, retryAuth = true } = {}) {
-    const base = socialBaseFromCatalog(this.getCatalogUrl());
+    const base = this._apiBase();
     if (!base) {
       const err = new Error('Адрес каталога не позволяет подключиться к серверу друзей.');
       if (offlineFallback) return this._offline(err.message);

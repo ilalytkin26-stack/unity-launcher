@@ -173,10 +173,20 @@ function normalizeCatalog(raw, { catalogUrl, isRemote }) {
 
   if (games.length === 0) throw new Error('Каталог не содержит корректных игр');
   const featured = games.some((g) => g.id === raw.featured) ? raw.featured : games[0].id;
+  let socialApiUrl = null;
+  if (typeof raw.socialApiUrl === 'string' && raw.socialApiUrl.trim()) {
+    try {
+      const u = new URL(raw.socialApiUrl.trim(), catalogUrl);
+      if (u.protocol === 'http:' || u.protocol === 'https:') socialApiUrl = u.href.endsWith('/') ? u.href : `${u.href}/`;
+    } catch {
+      socialApiUrl = null;
+    }
+  }
   return {
     schemaVersion: 1,
     featured,
     updatedAt: cleanString(raw.updatedAt, '', 40),
+    socialApiUrl,
     games,
   };
 }

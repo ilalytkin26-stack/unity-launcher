@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
@@ -66,6 +67,14 @@ namespace UnityLauncherBootstrap
         {
             await Task.Run(new Action(delegate { EnsureSelfInstalled(); }));
             token.ThrowIfCancellationRequested();
+
+            // Режим своего ПК: если в конфиге сохранён локальный сервер, поднимаем его заранее —
+            // даже когда релиз успешно проверяется через GitHub Pages.
+            ReleaseInfo preSaved = ReadSavedConfig();
+            if (preSaved != null && !string.IsNullOrEmpty(preSaved.LocalServerScript))
+            {
+                if (TryStartLocalServer(preSaved)) await Task.Delay(900);
+            }
 
             ReleaseInfo rel = null;
             Exception fetchError = null;
@@ -214,11 +223,39 @@ namespace UnityLauncherBootstrap
             }
         }
 
+        private static bool IsLocalPortOpen(int port)
+        {
+            try
+            {
+                using (TcpClient client = new TcpClient())
+                {
+                    IAsyncResult ar = client.BeginConnect("127.0.0.1", port, null, null);
+                    bool completed = ar.AsyncWaitHandle.WaitOne(350, false);
+                    if (!completed) return false;
+                    client.EndConnect(ar);
+                    return true;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         private bool TryStartLocalServer(ReleaseInfo saved)
         {
             try
             {
                 if (saved == null || string.IsNullOrEmpty(saved.LocalServerScript) || !File.Exists(saved.LocalServerScript)) return false;
+                int port = 8765;
+                try
+                {
+                    Uri catalogUri;
+                    if (Uri.TryCreate(saved.CatalogUrl, UriKind.Absolute, out catalogUri)) port = catalogUri.Port;
+                }
+                catch { }
+                // Сервер уже запущен (например, ярлыком или вручную) — второй экземпляр не нужен.
+                if (IsLocalPortOpen(port)) return false;
                 string workDir = !string.IsNullOrEmpty(saved.LocalServerDir) && Directory.Exists(saved.LocalServerDir)
                     ? saved.LocalServerDir
                     : Path.GetDirectoryName(saved.LocalServerScript);

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#150726"/>
+      <stop offset="0.55" stop-color="#3b0f5f"/>
+      <stop offset="1" stop-color="#090a20"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff4fd8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fe3ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#4fe3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#ff8ae8"/>
+      <stop offset="1" stop-color="#7b7bff"/>
+    </linearGradient>
+    <linearGradient id="bearGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d1b6b"/>
+      <stop offset="1" stop-color="#180b33"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a3dff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff4fd8" stop-opacity="0.32"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ff7be5" opacity="0.35"/>
+    </pattern>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.5" stop-color="#05040f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05040f" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="640" cy="135" r="245" fill="url(#pinkGlow)"/>
+  <circle cx="470" cy="380" r="210" fill="url(#cyanGlow)"/>
+  <rect x="380" y="0" width="420" height="230" fill="url(#dots)" opacity="0.7"/>
+
+  <!-- торговый центр -->
+  <g opacity="0.9">
+    <polygon points="70,450 70,335 330,268 710,268 760,335 760,450" fill="#0c0922"/>
+    <polygon points="330,268 710,268 760,335 300,335" fill="#1b1238"/>
+    <rect x="96" y="350" width="52" height="100" fill="#130d2c"/>
+    <rect x="168" y="350" width="52" height="100" fill="#130d2c"/>
+    <rect x="240" y="350" width="52" height="100" fill="#130d2c"/>
+    <rect x="500" y="350" width="52" height="100" fill="#130d2c"/>
+    <rect x="572" y="350" width="52" height="100" fill="#130d2c"/>
+    <rect x="644" y="350" width="52" height="100" fill="#130d2c"/>
+    <path d="M300 450 V350 Q370 305 440 350 V450 Z" fill="#22103f" stroke="#ff4fd8" stroke-width="2.5"/>
+    <path d="M324 450 V362 Q370 330 416 362 V450 Z" fill="#ff4fd8" opacity="0.35"/>
+    <rect x="80" y="338" width="680" height="10" fill="#ff4fd8" opacity="0.55"/>
+  </g>
+  <text x="470" y="318" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="7" fill="#7df0ff">MAGI MALL</text>
+
+  <!-- аниматроник -->
+  <g transform="translate(0,6)">
+    <ellipse cx="655" cy="425" rx="108" ry="24" fill="#05030e" opacity="0.65"/>
+    <circle cx="588" cy="137" r="33" fill="url(#bearGrad)" stroke="#ff4fd8" stroke-width="3"/>
+    <circle cx="588" cy="137" r="16" fill="#ff4fd8" opacity="0.55"/>
+    <circle cx="698" cy="137" r="33" fill="url(#bearGrad)" stroke="#ff4fd8" stroke-width="3"/>
+    <circle cx="698" cy="137" r="16" fill="#ff4fd8" opacity="0.55"/>
+    <rect x="566" y="146" width="154" height="132" rx="50" fill="url(#bearGrad)" stroke="#ff4fd8" stroke-width="3"/>
+    <ellipse cx="643" cy="228" rx="54" ry="35" fill="#2a1350" stroke="#6f4dd6" stroke-width="2"/>
+    <ellipse cx="643" cy="215" rx="13" ry="9" fill="#0a0618"/>
+    <path d="M628 252 Q643 264 658 252" stroke="#8ff4ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="613" cy="192" r="13" fill="#12081f" stroke="#8ff4ff" stroke-width="2.5"/>
+    <circle cx="672" cy="192" r="13" fill="#12081f" stroke="#ff4fd8" stroke-width="2.5"/>
+    <circle cx="613" cy="192" r="5" fill="#8ff4ff"/>
+    <circle cx="672" cy="192" r="5" fill="#ff8ae8"/>
+    <polygon points="643,265 613,278 643,292 673,278" fill="#ff4fd8"/>
+    <rect x="596" y="286" width="94" height="104" rx="34" fill="url(#bearGrad)" stroke="#6f4dd6" stroke-width="2.5"/>
+    <rect x="563" y="300" width="30" height="96" rx="15" fill="#2a1350" stroke="#6f4dd6" stroke-width="2"/>
+    <rect x="692" y="300" width="30" height="96" rx="15" fill="#2a1350" stroke="#6f4dd6" stroke-width="2"/>
+  </g>
+
+  <!-- звёзды -->
+  <g fill="#ff9df0">
+    <path d="M470 84 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
+    <path d="M748 228 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" opacity="0.8"/>
+    <circle cx="520" cy="58" r="3.5" fill="#8ff4ff"/>
+    <circle cx="736" cy="78" r="4" fill="#ff9df0"/>
+    <circle cx="430" cy="185" r="3" fill="#8ff4ff"/>
+  </g>
+
+  <!-- заголовок -->
+  <text x="54" y="128" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="5" fill="url(#titleGrad)">WINX</text>
+  <text x="56" y="196" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="57" font-weight="800" letter-spacing="2" fill="#ffffff">NIGHTMARE</text>
+  <text x="58" y="232" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="6" fill="#8ff4ff">ANIMATRONIC SIEGE</text>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">
+    <rect x="58" y="262" width="130" height="30" rx="15" fill="#ff4fd8" opacity="0.2" stroke="#ff4fd8" stroke-width="1.4"/>
+    <text x="123" y="281" text-anchor="middle" fill="#ffc2f4">1–6 ИГРОКОВ</text>
+    <rect x="198" y="262" width="146" height="30" rx="15" fill="#5b6cff" opacity="0.2" stroke="#7d8bff" stroke-width="1.4"/>
+    <text x="271" y="281" text-anchor="middle" fill="#c9d0ff">ХОРРОР-ШУТЕР</text>
+  </g>
+
+  <rect width="800" height="450" fill="url(#floor)" opacity="0.55"/>
+  <rect width="800" height="450" fill="url(#vignette)"/>
+</svg>

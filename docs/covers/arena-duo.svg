@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120a2c"/>
+      <stop offset="0.5" stop-color="#1c1048"/>
+      <stop offset="1" stop-color="#070914"/>
+    </linearGradient>
+    <radialGradient id="pink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff3d8b" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#39dcff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#39dcff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a165f" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0b071d" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#ff8dbd"/>
+      <stop offset="1" stop-color="#6ce6ff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3d8b" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ff3d8b" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#39dcff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="1.2" fill="#000" opacity="0.22"/>
+    </pattern>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#05040f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05040f" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="190" cy="120" r="250" fill="url(#pink)"/>
+  <circle cx="640" cy="290" r="260" fill="url(#cyan)"/>
+
+  <!-- перспективная арена -->
+  <polygon points="0,305 800,305 800,450 0,450" fill="url(#floor)"/>
+  <g stroke="#6a55ff" stroke-width="1.2" opacity="0.55">
+    <path d="M400 300 L400 450"/>
+    <path d="M400 300 L250 450"/>
+    <path d="M400 300 L550 450"/>
+    <path d="M400 300 L80 450"/>
+    <path d="M400 300 L720 450"/>
+    <path d="M400 300 L-90 450"/>
+    <path d="M400 300 L890 450"/>
+    <path d="M0 340 L800 340"/>
+    <path d="M0 382 L800 382"/>
+    <path d="M0 428 L800 428"/>
+  </g>
+  <polygon points="0,300 800,300 800,312 0,312" fill="url(#beam)" opacity="0.9"/>
+
+  <!-- прицел -->
+  <g transform="translate(400,232)" stroke="#ff5c9e" fill="none" opacity="0.95">
+    <circle r="112" stroke-width="2" stroke-dasharray="8 12" opacity="0.7"/>
+    <circle r="74" stroke-width="3"/>
+    <circle r="7" fill="#ff5c9e" stroke="none"/>
+    <path d="M-142 0 H-88 M88 0 H142 M0 -142 V-88 M0 88 V142" stroke-width="4" stroke-linecap="round"/>
+    <circle r="106" stroke="#39dcff" stroke-width="3" stroke-dasharray="180 520" transform="rotate(-38)"/>
+  </g>
+
+  <!-- два бойца -->
+  <g transform="translate(210,205)">
+    <ellipse cx="0" cy="118" rx="62" ry="15" fill="#04030c" opacity="0.65"/>
+    <rect x="-34" y="18" width="68" height="92" rx="20" fill="#ff3d8b" opacity="0.2" stroke="#ff5c9e" stroke-width="3"/>
+    <rect x="-24" y="-36" width="48" height="48" rx="12" fill="#ff5c9e"/>
+    <rect x="14" y="-51" width="76" height="11" rx="5" fill="#ffd0e4"/>
+    <rect x="34" y="28" width="52" height="36" rx="10" fill="#241249" stroke="#ff5c9e" stroke-width="3"/>
+    <rect x="-28" y="110" width="22" height="40" rx="6" fill="#ff5c9e"/>
+    <rect x="8" y="110" width="22" height="40" rx="6" fill="#ff5c9e"/>
+  </g>
+  <g transform="translate(590,205) scale(-1,1)">
+    <ellipse cx="0" cy="118" rx="62" ry="15" fill="#04030c" opacity="0.65"/>
+    <rect x="-34" y="18" width="68" height="92" rx="20" fill="#39dcff" opacity="0.18" stroke="#55e4ff" stroke-width="3"/>
+    <rect x="-24" y="-36" width="48" height="48" rx="12" fill="#55e4ff"/>
+    <rect x="14" y="-51" width="76" height="11" rx="5" fill="#d8f8ff"/>
+    <rect x="34" y="28" width="52" height="36" rx="10" fill="#0d1f45" stroke="#55e4ff" stroke-width="3"/>
+    <rect x="-28" y="110" width="22" height="40" rx="6" fill="#55e4ff"/>
+    <rect x="8" y="110" width="22" height="40" rx="6" fill="#55e4ff"/>
+  </g>
+
+  <!-- трассеры -->
+  <path d="M282 166 L358 205" stroke="#ff8dbd" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M520 166 L444 205" stroke="#7fe9ff" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M318 196 L372 214" stroke="#ff8dbd" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M486 196 L432 214" stroke="#7fe9ff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+  <text x="54" y="104" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="80" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">ARENA</text>
+  <text x="58" y="164" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="15" fill="#ffffff" opacity="0.94">DUO</text>
+  <text x="60" y="204" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="5" fill="#9ff0ff">ОНЛАЙН-ДУЭЛЬ 1 × 1</text>
+
+  <rect width="800" height="450" fill="url(#scan)" opacity="0.55"/>
+  <rect width="800" height="450" fill="url(#bottomFade)"/>
+</svg>

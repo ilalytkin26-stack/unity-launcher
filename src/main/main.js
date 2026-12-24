@@ -724,7 +724,14 @@ app.whenReady().then(async () => {
 
   const fallbackPath = path.join(app.getAppPath(), 'resources', 'fallback-catalog.json');
   catalogService = new CatalogService({ catalogUrl: settings.catalogUrl, fallbackPath });
-  social = new SocialService({ store, getCatalogUrl: () => store.data.settings.catalogUrl });
+  social = new SocialService({
+    store,
+    getCatalogUrl: () => store.data.settings.catalogUrl,
+    getSocialApiUrl: () => {
+      const catalog = catalogService.getState().catalog;
+      return catalog && catalog.socialApiUrl ? catalog.socialApiUrl : null;
+    },
+  });
   reconcileInstalled();
 
   downloads = new DownloadManager({

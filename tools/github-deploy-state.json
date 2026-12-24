@@ -1,5 +1,83 @@
 {
-  "assets": {},
+  "assets": {
+    "launcher:1.0.8": {
+      "tag": "v1.0.8",
+      "name": "UnityLauncher-1.0.8-win-x64.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/UnityLauncher-1.0.8-win-x64.zip",
+      "sha256": "0576bd5ab98bb42fe994db361c880e2695d1dbc8f827d6f1b4e295deeca66a2e",
+      "size": 149329648
+    },
+    "game:winx-nightmare:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "winx-nightmare-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/winx-nightmare-1.0.0.zip",
+      "sha256": "5b0ca13650f71dd2cf07a43c4458368402f1055697e461503add79c00df70996",
+      "size": 43873450
+    },
+    "game:arena-duo:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "arena-duo-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/arena-duo-1.0.0.zip",
+      "sha256": "1b282b440731553cddb8f7694fc153c4ca6fa2b6330edda62209b5626141df62",
+      "size": 32612796
+    },
+    "game:chaos-cards:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "chaos-cards-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/chaos-cards-1.0.0.zip",
+      "sha256": "e6c4e91490f6492c9ac23210fd5ac142909f66ecfc6d3c5ed42f39eab41d4257",
+      "size": 24141666
+    },
+    "mod:chaos-cards:neon-table:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "neon-table-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/neon-table-1.0.0.zip",
+      "sha256": "1354e78419ed85689f082bd199678cfddf29b7f1bb4a13efc53adcdcc4088cab",
+      "size": 940
+    },
+    "game:cultism:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "cultism-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/cultism-1.0.0.zip",
+      "sha256": "c6524505aee494b3799b16d359a8633478aaf9fd7b508ef389ba655839dcae9d",
+      "size": 37739686
+    },
+    "game:mafia-nights:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "mafia-nights-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/mafia-nights-1.0.0.zip",
+      "sha256": "9d731c3231ce4f02d52caf73fb70351f2b7fec177607921a809171a6edbe7e51",
+      "size": 33231916
+    },
+    "game:minecraft-like:1.1.0": {
+      "tag": "v1.0.8",
+      "name": "minecraft-like-1.1.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/minecraft-like-1.1.0.zip",
+      "sha256": "cf13791680d4679c9c78ef968afd87c6182004347b625e4fe6b49bc417bd01d6",
+      "size": 32186521
+    },
+    "mod:minecraft-like:starter-builds:1.0.0": {
+      "tag": "v1.0.8",
+      "name": "starter-builds-1.0.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/starter-builds-1.0.0.zip",
+      "sha256": "f231b49f351e93e89cf244aae1950985da82ac5e36f24c935123de2c720fe3c4",
+      "size": 1171
+    },
+    "game:steel-duel:1.1.0": {
+      "tag": "v1.0.8",
+      "name": "steel-duel-1.1.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/steel-duel-1.1.0.zip",
+      "sha256": "7d3cd87b99fcc6df958474c1e9cefcfaa0d713542b059c61ddf8592793f6eb2e",
+      "size": 42427478
+    },
+    "game:yandere-tag:1.1.0": {
+      "tag": "v1.0.8",
+      "name": "yandere-tag-1.1.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/yandere-tag-1.1.0.zip",
+      "sha256": "7ab1cbd3f1fa227fe2958860648cb833647ad87ee7467615749e5d59946416f0",
+      "size": 36809529
+    }
+  },
   "repo": "ilalytkin26-stack/unity-launcher",
   "pagesUrl": "https://ilalytkin26-stack.github.io/unity-launcher/"
 }

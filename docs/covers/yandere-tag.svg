@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120711"/>
+      <stop offset="0.5" stop-color="#3b0c22"/>
+      <stop offset="1" stop-color="#150d2d"/>
+    </linearGradient>
+    <radialGradient id="red" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff335d" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff335d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="exit" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff6a8c" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ff6a8c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7b9c"/>
+      <stop offset="1" stop-color="#c4123a"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.4" stop-color="#0a0409" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a0409" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="scan" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="1" fill="#000" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="590" cy="230" r="250" fill="url(#red)"/>
+
+  <!-- коридор -->
+  <g opacity="0.9">
+    <polygon points="0,450 80,290 720,290 800,450" fill="#0d0714"/>
+    <polygon points="0,0 80,92 80,290 0,450" fill="#1b0e20"/>
+    <polygon points="800,0 720,92 720,290 800,450" fill="#170c1e"/>
+    <polygon points="80,92 720,92 720,290 80,290" fill="#120a1c"/>
+    <!-- шкафчики -->
+    <g stroke="#3a1e3e" stroke-width="2" fill="#22112a">
+      <polygon points="0,130 80,150 80,290 0,340"/>
+      <polygon points="720,150 800,130 800,340 720,290"/>
+    </g>
+    <g stroke="#3a1e3e" stroke-width="1.5" opacity="0.9">
+      <path d="M26 140 V322 M53 146 V305"/>
+      <path d="M747 146 V305 M774 140 V322"/>
+      <path d="M0 205 L80 200 M0 270 L80 252 M720 200 L800 205 M720 252 L800 270"/>
+    </g>
+    <!-- двери в конце -->
+    <rect x="322" y="158" width="70" height="132" rx="3" fill="#2a1030" stroke="#ff335d" stroke-width="2"/>
+    <rect x="408" y="158" width="70" height="132" rx="3" fill="#2a1030" stroke="#ff335d" stroke-width="2"/>
+    <circle cx="380" cy="228" r="7" fill="#ff7b9c"/>
+    <circle cx="420" cy="228" r="7" fill="#ff7b9c"/>
+    <ellipse cx="400" cy="224" rx="100" ry="78" fill="url(#exit)"/>
+    <!-- пол -->
+    <path d="M80 290 L0 450 M220 290 L150 450 M360 290 L330 450 M440 290 L470 450 M580 290 L650 450 M720 290 L800 450" stroke="#ff335d" stroke-width="1.2" opacity="0.22"/>
+    <ellipse cx="400" cy="420" rx="190" ry="34" fill="#ff335d" opacity="0.12"/>
+  </g>
+
+  <!-- сердце с прицелом -->
+  <g transform="translate(590,236)">
+    <path d="M0 68 C-14 50 -88 8 -88 -38 C-88 -72 -48 -86 -22 -66 C-10 -57 -3 -47 0 -38 C3 -47 10 -57 22 -66 C48 -86 88 -72 88 -38 C88 8 14 50 0 68 Z" fill="url(#heart)" stroke="#ffd0dc" stroke-width="3"/>
+    <path d="M-58 -42 C-58 -60 -38 -66 -24 -56" fill="none" stroke="#ffd0dc" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    <g fill="none" stroke="#fff0f4" stroke-width="3" opacity="0.92">
+      <circle r="34"/>
+      <path d="M-56 0 H-24 M24 0 H56 M0 -56 V-24 M0 24 V56"/>
+      <circle r="4" fill="#fff0f4" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- силуэт яндере -->
+  <g transform="translate(700,196)" fill="#0a0610">
+    <path d="M-24 196 C-24 132 -16 108 0 104 C16 108 24 132 24 196 Z"/>
+    <path d="M-42 42 C-42 -22 -18 -52 0 -52 C18 -52 42 -22 42 42 C48 86 34 116 24 124 L20 76 L12 132 L6 82 L0 138 L-6 82 L-12 132 L-20 76 L-24 124 C-34 116 -48 86 -42 42 Z"/>
+  </g>
+  <g fill="#ff4d73">
+    <ellipse cx="688" cy="204" rx="6" ry="3.2"/>
+    <ellipse cx="712" cy="204" rx="6" ry="3.2"/>
+  </g>
+
+  <!-- заголовок -->
+  <text x="50" y="138" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="4" fill="#fff0f4">YANDERE</text>
+  <text x="52" y="226" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="14" fill="#ff4d6d">TAG</text>
+  <text x="56" y="264" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4.6" fill="#ffc7d4">SURVIVAL HORROR-ПРЯТКИ · 2–4 ИГРОКА</text>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">
+    <rect x="54" y="288" width="124" height="30" rx="15" fill="#ff4d6d" opacity="0.2" stroke="#ff4d6d" stroke-width="1.3"/>
+    <text x="116" y="307" text-anchor="middle" fill="#ffd0da">КООПЕРАТИВ</text>
+    <rect x="188" y="288" width="132" height="30" rx="15" fill="#7b4dff" opacity="0.22" stroke="#9a78ff" stroke-width="1.3"/>
+    <text x="254" y="307" text-anchor="middle" fill="#dcd0ff">ИИ-ЯНДЕРЕ</text>
+  </g>
+
+  <!-- линия пульса -->
+  <path d="M52 362 H150 L168 338 L188 388 L208 320 L226 372 L244 362 H380" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+  <rect width="800" height="450" fill="url(#scan)" opacity="0.5"/>
+  <rect y="210" width="800" height="240" fill="url(#fade)"/>
+</svg>
