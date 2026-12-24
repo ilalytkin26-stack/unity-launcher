@@ -83,6 +83,13 @@
       "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/yandere-tag-1.2.0.zip",
       "sha256": "017407a4373d65f75842ec3047e30900deb5992fe83cb7cef36102e253bfc135",
       "size": 36827473
+    },
+    "game:mafia-nights:1.1.0": {
+      "tag": "v1.0.8",
+      "name": "mafia-nights-1.1.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/mafia-nights-1.1.0.zip",
+      "sha256": "e7afb68482c17d8707bbce17721803c0238fbd9a5855ea746768f40f67c075eb",
+      "size": 33245073
     }
   },
   "repo": "ilalytkin26-stack/unity-launcher",

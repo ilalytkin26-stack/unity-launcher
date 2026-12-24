@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "featured": "winx-nightmare",
-  "updatedAt": "2026-12-24T16:36:54.806Z",
+  "updatedAt": "2026-12-24T18:20:46.917Z",
   "games": [
     {
       "id": "winx-nightmare",
@@ -132,7 +132,7 @@
       "title": "MafiaNights",
       "tagline": "Сетевая «Мафия» на 10 игроков с 50 ролями и AI-ботами",
       "description": "Полноценная социальная multiplayer-игра «Мафия»: 50 ролей, пошаговые фазы, взвешенное голосование, детерминированный тай-брейк, AI-боты и сервер-авторитарная сеть на Netcode for GameObjects.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "genre": "Социальная",
       "players": "до 10 игроков · онлайн",
       "tags": [
@@ -146,10 +146,10 @@
       "executable": "MafiaNights.exe",
       "cover": "covers/mafia-nights.svg",
       "download": {
-        "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/mafia-nights-1.0.0.zip",
-        "sha256": "9d731c3231ce4f02d52caf73fb70351f2b7fec177607921a809171a6edbe7e51",
-        "size": 33231916,
-        "installSize": 89775253,
+        "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/mafia-nights-1.1.0.zip",
+        "sha256": "e7afb68482c17d8707bbce17721803c0238fbd9a5855ea746768f40f67c075eb",
+        "size": 33245073,
+        "installSize": 89805477,
         "format": "zip"
       },
       "mods": []
