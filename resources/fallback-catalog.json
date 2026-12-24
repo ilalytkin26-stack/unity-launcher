@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "featured": "winx-nightmare",
-  "updatedAt": "2026-12-24T14:22:27.846Z",
+  "updatedAt": "2026-12-24T16:36:54.806Z",
   "games": [
     {
       "id": "winx-nightmare",
@@ -229,7 +229,7 @@
       "title": "YandereTag",
       "tagline": "Survival-horror-прятки для 2–4 игроков против ИИ-Яндере",
       "description": "Команда из двух–четырёх игроков выживает на двухэтажной арене против неумолимой ИИ-Яндере. Прячьтесь, собирайте ресурсы, отбивайтесь и не дайте себя догнать: Яндере чувствует себя уверенно на открытых пространствах и не прощает ошибок.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "genre": "Хоррор",
       "players": "2–4 игрока · онлайн",
       "tags": [
@@ -243,10 +243,10 @@
       "executable": "YandereTag.exe",
       "cover": "covers/yandere-tag.svg",
       "download": {
-        "url": "games/yandere-tag-1.1.0.zip",
-        "sha256": "7ab1cbd3f1fa227fe2958860648cb833647ad87ee7467615749e5d59946416f0",
-        "size": 36809529,
-        "installSize": 124875247,
+        "url": "games/yandere-tag-1.2.0.zip",
+        "sha256": "017407a4373d65f75842ec3047e30900deb5992fe83cb7cef36102e253bfc135",
+        "size": 36827473,
+        "installSize": 124914779,
         "format": "zip"
       },
       "mods": []

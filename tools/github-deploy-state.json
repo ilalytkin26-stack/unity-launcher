@@ -76,6 +76,13 @@
       "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/yandere-tag-1.1.0.zip",
       "sha256": "7ab1cbd3f1fa227fe2958860648cb833647ad87ee7467615749e5d59946416f0",
       "size": 36809529
+    },
+    "game:yandere-tag:1.2.0": {
+      "tag": "v1.0.8",
+      "name": "yandere-tag-1.2.0.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/yandere-tag-1.2.0.zip",
+      "sha256": "017407a4373d65f75842ec3047e30900deb5992fe83cb7cef36102e253bfc135",
+      "size": 36827473
     }
   },
   "repo": "ilalytkin26-stack/unity-launcher",
