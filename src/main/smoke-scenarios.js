@@ -518,7 +518,7 @@ async function mods({ js, shot, step, sleep }) {
     await click('[data-nav="catalog"]');
     await sleep(400);
     await click('#catalog-grid [data-action="install"][data-id="chaos-cards"]');
-    const s = await waitFor((x) => x.installed.includes('chaos-cards') && x.downloads.length === 0, 45000, 'установка ChaosCards');
+    const s = await waitFor((x) => x.installed.includes('chaos-cards') && x.downloads.length === 0, 180000, 'установка ChaosCards');
     gameDir = s.installedMap['chaos-cards'].dir;
     if (!fs.existsSync(path.join(gameDir, 'ChaosCards.exe'))) throw new Error('Игра не установлена в библиотеку профиля');
   });

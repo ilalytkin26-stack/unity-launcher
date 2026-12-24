@@ -6,6 +6,7 @@ tools/bin/
 .e2e-profile/
 .e2e-profile-*/
 .bootstrap-test/
+.friend-test/
 .packaged-profile/
 catalog-server/games/
 catalog-server/launcher/*.zip
