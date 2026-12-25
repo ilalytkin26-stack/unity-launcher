@@ -97,6 +97,13 @@
       "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/minecraft-like-1.2.0.zip",
       "sha256": "29f73764895845e751f37521abaff46618e06eae4492275e773679e9a11260be",
       "size": 32195230
+    },
+    "launcher:1.0.9": {
+      "tag": "v1.0.9",
+      "name": "UnityLauncher-1.0.9-win-x64.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.9/UnityLauncher-1.0.9-win-x64.zip",
+      "sha256": "73667721679031e580dc9615139f3cbf0cae5519180b20f79d96b4385c7612d2",
+      "size": 149342270
     }
   },
   "repo": "ilalytkin26-stack/unity-launcher",

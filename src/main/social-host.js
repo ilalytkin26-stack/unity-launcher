@@ -23,9 +23,10 @@ const BASE_PORT = 47800;
 const PORT_TRIES = 20;
 
 class EmbeddedSocialHost {
-  constructor({ store, onUpdate }) {
+  constructor({ store, onUpdate, tunnel }) {
     this.store = store;
     this.onUpdate = onUpdate || (() => {});
+    this.tunnelEnabled = tunnel !== false;
     this.dataFile = path.join(store.dir, 'social-host-data.json');
     this.api = createSocialApi({ dataFile: this.dataFile, log: (...args) => console.error('[social-host]', ...args) });
     this.server = null;
@@ -103,7 +104,7 @@ class EmbeddedSocialHost {
   async _start() {
     if (!this.running) await this._listen();
     this.stopping = false;
-    if (this.tunnel.status === 'off' || this.tunnel.status === 'failed') {
+    if (this.tunnelEnabled && (this.tunnel.status === 'off' || this.tunnel.status === 'failed')) {
       this.restartCount = 0;
       this._spawnTunnel();
     }
@@ -140,6 +141,8 @@ class EmbeddedSocialHost {
           });
           res.end(body);
         });
+        srv.keepAliveTimeout = 65000;
+        srv.headersTimeout = 66000;
         srv.once('error', (err) => {
           if (err && err.code === 'EADDRINUSE') {
             attemptPort += 1;
@@ -185,15 +188,23 @@ class EmbeddedSocialHost {
   }
 
   _ensureAskPass() {
-    try {
-      const dir = path.join(os.tmpdir(), 'UnityLauncher');
-      fs.mkdirSync(dir, { recursive: true });
-      const bat = path.join(dir, 'askpass.bat');
-      fs.writeFileSync(bat, '@echo off\r\necho.\r\n', 'ascii');
-      return bat;
-    } catch {
-      return '';
+    // OpenSSH на Windows не запускает askpass по пути с кириллицей (C:\Users\Илья\...),
+    // поэтому используем ASCII-путь C:\Users\Public (или ProgramData).
+    const candidates = [
+      path.join(process.env.PUBLIC || 'C:\\Users\\Public', 'UnityLauncher_askpass.bat'),
+      path.join(process.env.ProgramData || 'C:\\ProgramData', 'UnityLauncher_askpass.bat'),
+      path.join(os.tmpdir(), 'UnityLauncher', 'askpass.bat'),
+    ];
+    for (const bat of candidates) {
+      try {
+        fs.mkdirSync(path.dirname(bat), { recursive: true });
+        fs.writeFileSync(bat, '@echo off\r\necho x\r\n', 'ascii');
+        return bat;
+      } catch {
+        /* пробуем следующий путь */
+      }
     }
+    return '';
   }
 
   _killTunnelProcess() {
@@ -281,12 +292,14 @@ class EmbeddedSocialHost {
     }
     this.ssh = child;
     this.sshStartedAt = Date.now();
+    if (process.env.LAUNCHER_DEBUG_SOCIAL) console.log('[social-host] ssh spawn pid', child.pid, 'askpass=', askpass);
 
     const onData = (chunk) => {
       if (gen !== this.sshGen || this.stopping) return;
       for (const raw of String(chunk).split(/\r?\n/)) {
         const line = raw.trim();
         if (!line || line.startsWith('RB:')) continue;
+        if (process.env.LAUNCHER_DEBUG_SOCIAL) console.log('[social-host] ssh:', line);
         this._handleTunnelLine(line, gen);
       }
     };
@@ -294,6 +307,7 @@ class EmbeddedSocialHost {
     if (child.stderr) child.stderr.on('data', onData);
 
     child.on('error', (err) => {
+      if (process.env.LAUNCHER_DEBUG_SOCIAL) console.log('[social-host] ssh error:', err.message);
       if (gen !== this.sshGen) return;
       this._failTunnel(`ошибка SSH: ${err.message}`);
     });
@@ -307,6 +321,7 @@ class EmbeddedSocialHost {
       }
       const ranLong = Date.now() - this.sshStartedAt > 5 * 60 * 1000;
       if (ranLong) this.restartCount = 0;
+      if (process.env.LAUNCHER_DEBUG_SOCIAL) console.log('[social-host] ssh exit code', code, 'ranLong', ranLong, 'restartCount', this.restartCount);
       if (this.restartCount < MAX_FAST_RESTARTS) {
         this.restartCount += 1;
         this.tunnel = { status: 'starting', host: '', port: 0, address: '', error: '' };
@@ -335,6 +350,7 @@ class EmbeddedSocialHost {
 
   retryTunnel() {
     if (!this.running) return this.start();
+    if (!this.tunnelEnabled) return this.getStatus();
     this.stopping = false;
     this.restartCount = 0;
     this._spawnTunnel();

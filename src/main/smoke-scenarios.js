@@ -3,10 +3,12 @@
 /** Сценарии для smoke-проверки интерфейса. */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
+const { EmbeddedSocialHost } = require('./social-host');
 
 function apiPost(base, action, body) {
   return new Promise((resolve, reject) => {
@@ -480,6 +482,120 @@ async function social({ js, shot, step, sleep }) {
   });
 }
 
+async function friendserver({ js, shot, step, sleep }) {
+  const waitDom = async (expression, timeoutMs, label) => {
+    const started = Date.now();
+    let last = null;
+    while (Date.now() - started < timeoutMs) {
+      last = await js(expression);
+      if (last) return last;
+      await sleep(150);
+    }
+    throw new Error(`Таймаут ожидания «${label}». Последнее: ${JSON.stringify(last)}`);
+  };
+  const click = (selector) =>
+    js(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw new Error('Не найден элемент: ' + ${JSON.stringify(selector)}); if (el.disabled) throw new Error('Элемент disabled: ' + ${JSON.stringify(selector)}); el.click(); return true; })()`);
+  const fill = (selector, value) =>
+    js(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw new Error('Не найден элемент: ' + ${JSON.stringify(selector)}); el.focus(); el.value = ${JSON.stringify(value)}; el.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+
+  // Внешний «сервер друга» — отдельный встроенный сервер без туннеля (как у друга с Radmin VPN / LAN).
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ul-smoke-friend-server-'));
+  const ext = new EmbeddedSocialHost({ store: { dir, data: {} }, tunnel: false, onUpdate: () => {} });
+  const H = { id: `h-${crypto.randomUUID()}`, token: crypto.randomBytes(24).toString('hex'), nick: 'Хозяин' };
+  let extBase = '';
+  let myId = '';
+  let myCode = '';
+
+  try {
+    await ext.start();
+    const extPort = ext.getStatus().port;
+    extBase = `http://127.0.0.1:${extPort}`;
+    const hSync = await apiPost(extBase, 'sync', H);
+    const hostCode = hSync.me.code;
+
+    await step('сервер друзей: создание своего сервера и остановка', async () => {
+      await click('[data-nav="friends"]');
+      await waitDom(`!!document.querySelector('[data-action="host-start"]')`, 8000, 'кнопка «Создать сервер друзей»');
+      await shot('50-friends-server-empty');
+      await click('[data-action="host-start"]');
+      await waitDom(`!!document.querySelector('[data-action="host-stop"]')`, 8000, 'запуск своего сервера');
+      const status = await js(`window.launcher.socialServerStatus()`);
+      if (!status.host || !status.host.running || !status.host.localUrl) throw new Error(`Свой сервер не запустился: ${JSON.stringify(status)}`);
+      const health = await new Promise((resolve, reject) => {
+        http.get(`${status.host.localUrl}/health`, (res) => {
+          res.resume();
+          res.on('end', () => resolve(res.statusCode));
+        }).on('error', reject);
+      });
+      if (health !== 200) throw new Error(`/health своего сервера вернул ${health}`);
+      await waitDom(`!!document.querySelector('.server-box .server-box__join-note')`, 4000, 'подсказка хоста');
+      await shot('51-friends-host-server');
+      await click('[data-action="host-stop"]');
+      await waitDom(`!!document.querySelector('[data-action="host-start"]')`, 6000, 'остановка своего сервера');
+      const after = await js(`window.launcher.socialServerStatus()`);
+      if (after.host && after.host.running) throw new Error('Свой сервер не остановился');
+    });
+
+    await step('сервер друзей: ошибка неверного адреса и подключение к серверу друга', async () => {
+      await fill('#join-server-input', 'плохой адрес');
+      await js(`document.getElementById('join-server-form').requestSubmit()`);
+      await waitDom(`[...document.querySelectorAll('.toast--error .toast__text')].some(el => el.textContent.includes('Некорректный адрес'))`, 6000, 'ошибка неверного адреса сервера');
+      await fill('#join-server-input', `127.0.0.1:${extPort}`);
+      await js(`document.getElementById('join-server-form').requestSubmit()`);
+      await waitDom(`!!document.querySelector('.server-box__connected')`, 10000, 'подключение к серверу друга');
+      const connectedText = await js(`document.querySelector('.server-box__connected')?.textContent || ''`);
+      if (!connectedText.includes(`127.0.0.1:${extPort}`)) throw new Error(`В подключении неверный адрес: ${connectedText}`);
+      await waitDom(`!!document.getElementById('friend-code-input')`, 4000, 'форма добавления друга после подключения');
+      myCode = await waitDom(`document.querySelector('.friend-code__value')?.textContent.trim()`, 8000, 'код друга на сервере друга');
+      const me = await js(`window.launcher.socialSync().then(r => ({ id: r.me.id, code: r.me.code, online: r.online }))`);
+      if (!me.online || me.code !== myCode) throw new Error(`Профиль на сервере друга не совпал: ${JSON.stringify(me)}`);
+      myId = me.id;
+      await shot('52-friends-joined-server');
+    });
+
+    await step('сервер друзей: заявка от хозяина, принятие и чат через сервер друга', async () => {
+      await apiPost(extBase, 'friend-request', { ...H, code: myCode });
+      await waitDom(`!!document.querySelector('.request-row [data-action="social-accept"][data-id="${H.id}"]')`, 10000, 'входящая заявка от хозяина');
+      await click(`.request-row [data-action="social-accept"][data-id="${H.id}"]`);
+      await waitDom(`!!document.querySelector('.friend-row[data-id="${H.id}"]')`, 9000, 'хозяин в списке друзей');
+      await shot('53-friends-friend-accepted');
+      await click(`.friend-row[data-id="${H.id}"]`);
+      await waitDom(`(() => { const i = document.getElementById('chat-input'); return i && !i.disabled; })()`, 6000, 'поле ввода чата');
+      const myText = 'Привет с сервера друга!';
+      await fill('#chat-input', myText);
+      await js(`document.getElementById('chat-form').requestSubmit()`);
+      await waitDom(`[...document.querySelectorAll('.msg--own .msg__bubble')].some(el => el.textContent === ${JSON.stringify(myText)})`, 8000, 'своё сообщение через сервер друга');
+      const hostInbox = await apiPost(extBase, 'messages', { ...H, friendId: myId });
+      if (!hostInbox.messages.some((m) => m.text === myText)) throw new Error('Хозяин не получил сообщение через свой сервер');
+      const reply = 'Привет! Сервер друга работает.';
+      await apiPost(extBase, 'send', { ...H, friendId: myId, text: reply });
+      await waitDom(`[...document.querySelectorAll('.msg--friend .msg__bubble')].some(el => el.textContent === ${JSON.stringify(reply)})`, 10000, 'ответ хозяина через сервер друга');
+      await shot('54-friends-chat-via-server');
+    });
+
+    await step('сервер друзей: отключение от сервера друга', async () => {
+      await click('[data-action="social-disconnect"]');
+      await waitDom(`!!document.getElementById('join-server-form')`, 8000, 'возврат формы подключения');
+      const removed = await js(`!document.querySelector('.server-box__connected')`);
+      if (!removed) throw new Error('Строка подключения не исчезла после отключения');
+      const status = await js(`window.launcher.socialServerStatus()`);
+      if (status.joinUrl) throw new Error(`Адрес сервера не сброшен: ${status.joinUrl}`);
+      await shot('55-friends-disconnected');
+    });
+  } finally {
+    try {
+      const st = await js(`window.launcher.socialServerStatus()`);
+      if (st.host && st.host.running) await js(`window.launcher.socialHostStop()`);
+      if (st.joinUrl) await js(`window.launcher.socialDisconnectServer()`);
+    } catch {
+      /* ignore */
+    }
+    ext.stop();
+    await sleep(300);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 async function mods({ js, shot, step, sleep }) {
   const getState = () =>
     js(`window.launcher.getInitial().then(r => ({
@@ -675,4 +791,4 @@ async function paste({ window, js, shot, step, sleep }) {
   });
 }
 
-module.exports = { visual, download, compact, social, mods, updateall, paste };
+module.exports = { visual, download, compact, social, friendserver, mods, updateall, paste };

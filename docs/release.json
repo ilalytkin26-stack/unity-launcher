@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-24T14:22:26.426Z",
+  "publishedAt": "2026-12-25T12:17:40.055Z",
   "baseUrl": "https://ilalytkin26-stack.github.io/unity-launcher/",
   "catalog": "catalog.json",
   "bootstrapUrl": "launcher/UnityLauncherBootstrap.exe",
   "launcher": {
-    "version": "1.0.8",
-    "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.8/UnityLauncher-1.0.8-win-x64.zip",
-    "sha256": "0576bd5ab98bb42fe994db361c880e2695d1dbc8f827d6f1b4e295deeca66a2e",
-    "size": 149329648,
+    "version": "1.0.9",
+    "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.9/UnityLauncher-1.0.9-win-x64.zip",
+    "sha256": "73667721679031e580dc9615139f3cbf0cae5519180b20f79d96b4385c7612d2",
+    "size": 149342270,
     "entry": "Unity Launcher.exe"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "unity-launcher",
   "productName": "Unity Launcher",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Лаунчер для Unity-игр: каталог, загрузка, установка и запуск",
   "main": "src/main/main.js",
   "author": "Unity Launcher",
@@ -16,6 +16,7 @@
     "deploy:github": "node tools/deploy-github.js",
     "test": "node --test test/",
     "test:bootstrap": "node tools/test-bootstrap.js",
+    "test:social-host": "node tools/test-social-host.js",
     "smoke": "electron . --smoke-test",
     "dist": "electron-builder --win portable",
     "dist:dir": "electron-builder --win dir",

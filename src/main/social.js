@@ -20,10 +20,27 @@ function friendlyNetworkError(err) {
   if (code === 'ECONNREFUSED' || code === 'ENOTFOUND' || code === 'EAI_AGAIN') {
     return 'Сервер друзей недоступен. Запустите сервер каталога (npm run server) или проверьте адрес каталога в настройках.';
   }
-  if (code === 'ETIMEDOUT' || code === 'ESOCKETTIMEDOUT') {
+  if (code === 'ETIMEDOUT' || code === 'ESOCKETTIMEDOUT' || code === 'ECONNRESET' || code === 'EPIPE' || code === 'ECONNABORTED') {
     return 'Сервер друзей не отвечает. Проверьте соединение и попробуйте ещё раз.';
   }
   return normalizeError(err);
+}
+
+// Бесплатный туннель Pinggy плохо переносит много коротких TCP-соединений (как и в ArenaDuo,
+// где через туннель идёт один постоянный сокет), поэтому к внешнему серверу друзей
+// все запросы идут через один keep-alive сокет; к локальному — через отдельный пул.
+const tunnelAgent = new http.Agent({ keepAlive: true, maxSockets: 1, keepAliveMsecs: 15000 });
+const localAgent = new http.Agent({ keepAlive: true, maxSockets: 2, keepAliveMsecs: 15000 });
+const secureAgent = new https.Agent({ keepAlive: true, maxSockets: 4, keepAliveMsecs: 15000 });
+
+function isTransientNetworkError(err) {
+  if (!err || err.statusCode) return false;
+  if (['ECONNRESET', 'EPIPE', 'ECONNABORTED', 'ETIMEDOUT', 'ESOCKETTIMEDOUT', 'EAI_AGAIN'].includes(err.code)) return true;
+  return /socket hang up|ECONNRESET|EPIPE/i.test(String(err.message || ''));
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function postJson(url, payload, timeoutMs = 8000) {
@@ -35,17 +52,21 @@ function postJson(url, payload, timeoutMs = 8000) {
       reject(new Error('Некорректный адрес сервера друзей.'));
       return;
     }
+    const isLocal = parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost' || parsed.hostname === '::1';
     const lib = parsed.protocol === 'https:' ? https : http;
+    const agent = parsed.protocol === 'https:' ? secureAgent : isLocal ? localAgent : tunnelAgent;
     const body = Buffer.from(JSON.stringify(payload || {}), 'utf8');
     const req = lib.request(
       parsed,
       {
         method: 'POST',
+        agent,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
           'Content-Length': body.length,
           Accept: 'application/json',
           'User-Agent': 'UnityLauncher/1.0',
+          Connection: 'keep-alive',
         },
       },
       (res) => {
@@ -191,16 +212,33 @@ class SocialService {
       if (offlineFallback) return this._offline(err.message);
       throw err;
     }
-    const send = () => postJson(base + action, { ...this._auth(), ...extra });
+    const isLocal = /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:|\/)/i.test(base);
+    const timeoutMs = isLocal ? 8000 : 12000;
+    const send = () => postJson(base + action, { ...this._auth(), ...extra }, timeoutMs);
+    const sendWithRetry = async () => {
+      // Бесплатный туннель иногда рвёт соединение — повторяем транзитные сетевые ошибки.
+      const attempts = isLocal ? 1 : 3;
+      let lastErr = null;
+      for (let i = 0; i < attempts; i++) {
+        try {
+          return await send();
+        } catch (err) {
+          lastErr = err;
+          if (!isTransientNetworkError(err) || i === attempts - 1) throw err;
+          await sleep(350 + i * 400);
+        }
+      }
+      throw lastErr;
+    };
     try {
-      const res = await send();
+      const res = await sendWithRetry();
       this._remember(res.me);
       return res;
     } catch (err) {
       // Сервер могли перезапустить с пустой базой: один раз пересоздаём профиль и повторяем запрос.
       if (retryAuth && action !== 'sync' && err && err.statusCode === 401) {
         try {
-          await postJson(base + 'sync', this._auth());
+          await postJson(base + 'sync', this._auth(), timeoutMs);
           const retried = await send();
           this._remember(retried.me);
           return retried;

@@ -411,7 +411,19 @@ async function main() {
   const pagesCheck = gh(['api', `repos/${repoFull}/pages`], { allowFail: true });
   if (!pagesCheck.ok) {
     console.log('\nВключаю GitHub Pages (main /docs)…');
-    gh(['api', '--method', 'POST', `repos/${repoFull}/pages`, '--input', '-'], { input: pagesPayload });
+    const created = gh(['api', '--method', 'POST', `repos/${repoFull}/pages`, '--input', '-'], { input: pagesPayload, allowFail: true });
+    if (!created.ok) {
+      const details = `${created.stdout}\n${created.stderr}`;
+      if (/already enabled/i.test(details)) {
+        // Страница уже включена (API проверки иногда отвечает 404 при лимитах) — просто убеждаемся в источнике.
+        const updated = gh(['api', '--method', 'PUT', `repos/${repoFull}/pages`, '--input', '-'], { input: pagesPayload, allowFail: true });
+        if (!updated.ok && !/already enabled/i.test(`${updated.stdout}\n${updated.stderr}`)) {
+          console.warn('  предупреждение: не удалось обновить источник Pages, но страница уже включена.');
+        }
+      } else {
+        throw new Error(`Не удалось включить GitHub Pages: ${details.trim()}`);
+      }
+    }
   } else {
     let current = null;
     try { current = JSON.parse(pagesCheck.stdout); } catch { current = null; }
