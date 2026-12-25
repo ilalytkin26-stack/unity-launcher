@@ -1,7 +1,7 @@
 {
   "name": "unity-launcher",
   "productName": "Unity Launcher",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Лаунчер для Unity-игр: каталог, загрузка, установка и запуск",
   "main": "src/main/main.js",
   "author": "Unity Launcher",

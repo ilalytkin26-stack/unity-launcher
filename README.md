@@ -90,7 +90,7 @@ dist\UnityLauncherBootstrap.exe
 Публичный адрес: `https://ilalytkin26-stack.github.io/unity-launcher/`.
 
 - **GitHub Pages** (`docs/` в репозитории) отдаёт `release.json`, `catalog.json`, обложки, страницу `index.html` и сам загрузчик `launcher/UnityLauncherBootstrap.exe`.
-- **GitHub Releases** (тег `v1.0.8`) хранит крупные файлы: ZIP лаунчера (142 МБ), 8 архивов игр и 2 архива модов. В `release.json` и `catalog.json` прописаны прямые ссылки на ассеты релиза.
+- **GitHub Releases** (последний тег `v1.0.10`) хранит крупные файлы: ZIP лаунчера (142 МБ), 8 архивов игр и 2 архива модов. В `release.json` и `catalog.json` прописаны прямые ссылки на ассеты релиза (новый ZIP лаунчера — в новом теге, игры и моды остаются в прежних).
 - Загрузчик для друга собирается под GitHub Pages и кладётся в `docs/launcher/UnityLauncherBootstrap.exe`. Его можно просто отправить файлом или дать ссылку.
 - Бесплатные quick-туннели (Cloudflare/Pinggy/localhost.run) не используются: на домашней сети они отваливаются или режут скорость, для постоянной работы нужен настоящий хостинг.
 
@@ -307,7 +307,7 @@ $env:LAUNCHER_SOCIAL_TUNNEL='0'; $env:SMOKE_SCENARIO='friendserver'
 $env:SMOKE_OUT="$PWD\.smoke-friendserver"; npm run smoke
 ```
 
-Последние прогоны на этом ПК: `npm test` — 19/19; `npm run test:bootstrap` — все 6 шагов успешно (включая локальный режим, автозапуск сервера и сохранение настроек при онлайн-обновлении); `npm run test:social-host` — профиль, заявка, принятие и сообщения в обе стороны через реальный туннель Pinggy; UI-сценарии `visual`, `compact`, `download`, `mods`, `social`, `updateall`, `paste` (вставка Ctrl+V, в том числе офлайн), `friendserver` — успешно. Публичная выкладка на GitHub (Pages + Releases) проверена: установка «как у друга» через GitHub прошла, скачивание и установка ChaosCards + мода Neon Table с GitHub-каталога — успешно. Релиз 1.0.9 установлен в `%LOCALAPPDATA%\UnityLauncher`.
+Последние прогоны на этом ПК: `npm test` — 19/19; `npm run test:bootstrap` — все 6 шагов успешно (включая локальный режим, автозапуск сервера и сохранение настроек при онлайн-обновлении); `npm run test:social-host` — профиль, заявка, принятие и сообщения в обе стороны через реальный туннель Pinggy; UI-сценарии `visual`, `compact`, `download`, `mods`, `social`, `updateall`, `paste` (вставка Ctrl+V, в том числе офлайн), `friendserver` — успешно. Публичная выкладка на GitHub (Pages + Releases) проверена: установка «как у друга» через GitHub прошла, скачивание и установка ChaosCards + мода Neon Table с GitHub-каталога — успешно. Релиз 1.0.10 установлен в `%LOCALAPPDATA%\UnityLauncher`.
 
 ---
 

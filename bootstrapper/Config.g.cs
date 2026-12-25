@@ -4,6 +4,6 @@ namespace UnityLauncherBootstrap
     internal static class Config
     {
         public const string BaseUrl = "https://ilalytkin26-stack.github.io/unity-launcher/";
-        public const string Version = "1.0.9";
+        public const string Version = "1.0.10";
     }
 }

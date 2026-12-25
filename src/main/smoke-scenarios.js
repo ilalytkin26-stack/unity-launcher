@@ -530,6 +530,13 @@ async function friendserver({ js, shot, step, sleep }) {
       if (health !== 200) throw new Error(`/health своего сервера вернул ${health}`);
       await waitDom(`!!document.querySelector('.server-box .server-box__join-note')`, 4000, 'подсказка хоста');
       await shot('51-friends-host-server');
+      if (process.env.SMOKE_TUNNEL === '1') {
+        const addr = await waitDom(`document.querySelector('.server-address-row code')?.textContent.trim()`, 55000, 'публичный адрес туннеля Pinggy');
+        if (!/^[a-z0-9.-]+\.pinggy-free\.link:\d+$/i.test(addr)) throw new Error(`Неожиданный адрес туннеля: ${addr}`);
+        await click('[data-action="copy-server-address"]');
+        await waitDom(`[...document.querySelectorAll('.toast__text')].some(el => el.textContent.includes(${JSON.stringify(addr)}))`, 6000, 'тост копирования адреса сервера');
+        await shot('51b-friends-host-tunnel');
+      }
       await click('[data-action="host-stop"]');
       await waitDom(`!!document.querySelector('[data-action="host-start"]')`, 6000, 'остановка своего сервера');
       const after = await js(`window.launcher.socialServerStatus()`);

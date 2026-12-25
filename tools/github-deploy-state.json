@@ -104,6 +104,13 @@
       "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.9/UnityLauncher-1.0.9-win-x64.zip",
       "sha256": "73667721679031e580dc9615139f3cbf0cae5519180b20f79d96b4385c7612d2",
       "size": 149342270
+    },
+    "launcher:1.0.10": {
+      "tag": "v1.0.10",
+      "name": "UnityLauncher-1.0.10-win-x64.zip",
+      "url": "https://github.com/ilalytkin26-stack/unity-launcher/releases/download/v1.0.10/UnityLauncher-1.0.10-win-x64.zip",
+      "sha256": "07d232f9a6b92384d71ba09c3c1513c48941a11418a4d5b1180425a0ac6d1dec",
+      "size": 149342471
     }
   },
   "repo": "ilalytkin26-stack/unity-launcher",
